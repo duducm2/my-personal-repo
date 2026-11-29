@@ -7160,3 +7160,517 @@ summary.freeze-diff-head::-webkit-details-marker {
   border-top: 1px solid var(--line);
   padding-top: 8px;
 }
+
+/* --- Career Advice: Jump Nav, Scenarios & Gantt Roadmap --- */
+.advice-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.advice-jump-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.advice-jump-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.advice-jump-link:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.advice-jump-link.is-featured {
+  border-color: color-mix(in srgb, var(--gold) 55%, var(--line));
+  background: color-mix(in srgb, var(--gold) 12%, var(--bg));
+  color: var(--gold);
+}
+
+.advice-subhead {
+  margin: 16px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.advice-subhead-meta {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+
+.advice-diag-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0 4px;
+}
+
+.advice-diag-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  min-width: 0;
+}
+
+.advice-diag-kicker {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+
+.advice-diag-card h4 {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.advice-diag-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.advice-diag-card p strong {
+  color: var(--text);
+}
+
+.advice-scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.advice-scenario {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.advice-scenario.is-best {
+  border-color: color-mix(in srgb, var(--ok) 48%, var(--line));
+}
+
+.advice-scenario.is-good {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+
+.advice-scenario.is-warn {
+  border-color: color-mix(in srgb, #e67e22 50%, var(--line));
+}
+
+.advice-scenario.is-leverage {
+  border-color: color-mix(in srgb, #5dade2 50%, var(--line));
+}
+
+.advice-scenario.is-risk {
+  border-color: color-mix(in srgb, #e74c3c 50%, var(--line));
+}
+
+.advice-scenario-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.advice-scenario-title {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.advice-scenario-prob {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--gold);
+}
+
+.advice-scenario.is-best .advice-scenario-prob {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--line));
+}
+
+.advice-scenario.is-warn .advice-scenario-prob {
+  color: #f39c12;
+  border-color: color-mix(in srgb, #f39c12 45%, var(--line));
+}
+
+.advice-scenario.is-leverage .advice-scenario-prob {
+  color: #5dade2;
+  border-color: color-mix(in srgb, #5dade2 45%, var(--line));
+}
+
+.advice-scenario.is-risk .advice-scenario-prob {
+  color: #e74c3c;
+  border-color: color-mix(in srgb, #e74c3c 45%, var(--line));
+}
+
+.advice-scenario-dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.advice-scenario-dl div {
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+
+.advice-scenario-dl dt {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.advice-scenario-dl dd {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.advice-phases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.advice-phase {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 9px 11px 10px;
+  min-width: 0;
+}
+
+.advice-phase-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.advice-phase h4 {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--gold);
+}
+
+.advice-phase-dates {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.advice-phase ul {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.advice-phase li {
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.advice-phase li strong {
+  color: var(--text);
+}
+
+.advice-gates-table td:first-child {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* --- Gantt Chart --- */
+.advice-gantt-wrap {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow-x: auto;
+}
+
+.advice-gantt {
+  min-width: 1040px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.advice-gantt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-bottom: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.advice-gantt-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.advice-gantt-swatch {
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.advice-gantt-swatch.is-housing {
+  background: #a855f7;
+}
+
+.advice-gantt-swatch.is-internal {
+  background: var(--gold);
+}
+
+.advice-gantt-swatch.is-uxteam {
+  background: #5dade2;
+}
+
+.advice-gantt-swatch.is-network {
+  background: var(--ok);
+}
+
+.advice-gantt-swatch.is-external {
+  background: #e67e22;
+}
+
+.advice-gantt-swatch.is-gate {
+  background: #e74c3c;
+}
+
+.advice-gantt-head-months,
+.advice-gantt-head-weeks,
+.advice-gantt-row {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
+
+.advice-gantt-months-track,
+.advice-gantt-weeks-track,
+.advice-gantt-bars-track {
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  gap: 2px;
+  align-items: center;
+}
+
+.advice-gantt-month {
+  grid-column: var(--m-start) / span var(--m-span);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 3px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  text-align: center;
+}
+
+.advice-gantt-week {
+  font-size: 9px;
+  color: var(--muted);
+  text-align: center;
+  padding: 2px 0 4px;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--line);
+}
+
+.advice-gantt-week.is-milestone-wk {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.advice-gantt-group-label {
+  margin: 6px 0 2px;
+  padding: 3px 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--panel) 80%, var(--bg));
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+}
+
+.advice-gantt-row {
+  padding: 3px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+
+.advice-gantt-row:last-child {
+  border-bottom: none;
+}
+
+.advice-gantt-task {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text);
+  padding-right: 4px;
+}
+
+.advice-gantt-task span {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.advice-gantt-bars-track {
+  position: relative;
+  min-height: 22px;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent,
+    transparent calc(100% / 26 - 1px),
+    rgba(255, 255, 255, 0.03) calc(100% / 26 - 1px),
+    rgba(255, 255, 255, 0.03) calc(100% / 26)
+  );
+}
+
+.advice-gantt-bar {
+  grid-row: 1;
+  grid-column: var(--start) / span var(--span);
+  height: 18px;
+  border-radius: 3px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid transparent;
+}
+
+.advice-gantt-bar.is-housing {
+  background: color-mix(in srgb, #a855f7 26%, var(--panel));
+  border-color: color-mix(in srgb, #a855f7 68%, var(--line));
+  color: #e9d5ff;
+}
+
+.advice-gantt-bar.is-internal {
+  background: color-mix(in srgb, var(--gold) 24%, var(--panel));
+  border-color: color-mix(in srgb, var(--gold) 65%, var(--line));
+  color: #fde68a;
+}
+
+.advice-gantt-bar.is-uxteam {
+  background: color-mix(in srgb, #5dade2 24%, var(--panel));
+  border-color: color-mix(in srgb, #5dade2 65%, var(--line));
+  color: #bfe3f7;
+}
+
+.advice-gantt-bar.is-network {
+  background: color-mix(in srgb, var(--ok) 22%, var(--panel));
+  border-color: color-mix(in srgb, var(--ok) 60%, var(--line));
+  color: #a9f5c5;
+}
+
+.advice-gantt-bar.is-external {
+  background: color-mix(in srgb, #e67e22 24%, var(--panel));
+  border-color: color-mix(in srgb, #e67e22 65%, var(--line));
+  color: #fad7a0;
+}
+
+.advice-gantt-bar.is-external-conditional {
+  background: repeating-linear-gradient(
+    -45deg,
+    color-mix(in srgb, #e67e22 20%, var(--panel)),
+    color-mix(in srgb, #e67e22 20%, var(--panel)) 5px,
+    color-mix(in srgb, #e67e22 10%, var(--bg)) 5px,
+    color-mix(in srgb, #e67e22 10%, var(--bg)) 10px
+  );
+  border: 1px dashed color-mix(in srgb, #e67e22 70%, var(--line));
+  color: #fad7a0;
+}
+
+.advice-gantt-bar.is-gate {
+  background: color-mix(in srgb, #e74c3c 28%, var(--panel));
+  border-color: color-mix(in srgb, #e74c3c 75%, var(--line));
+  color: #ffc2bc;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .advice-diag-grid,
+  .advice-phases {
+    grid-template-columns: 1fr;
+  }
+}
