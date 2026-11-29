@@ -281,14 +281,14 @@
 
   const PROFILE_BACKGROUND = {
     en: {
-      warm: "I have worked at Bosch for 10 years and built a strong technical background along the way. Right now I am enrolled in a talent program focused on growing as a specialist rather than a people leader, aiming to step into a senior-level role. People count on me for being hard-working and autonomous, and while English is my second language, I work at full capacity in it for technical discussions, documentation, and daily collaboration.",
+      warm: "I have worked at Bosch for 10 years and built a strong technical background along the way. Right now I am enrolled in a talent program focused on growing as a specialist, aiming to step into a senior-level role. People count on me for being hard-working and autonomous, and I treat English as my second language, which lets me handle in-depth technical discussions, documentation, and daily collaboration comfortably.",
       professional:
-        "I have worked at Bosch for 10 years, building a strong technical background. I am currently enrolled in a talent program focused on becoming a specialist rather than a people leader, with the goal of advancing to a senior-level role. I am hard-working and autonomous, and although English is my second language, I operate at full professional capacity in it across technical discussions, documentation, and international collaboration.",
+        "I have worked at Bosch for 10 years, building a strong technical background. I am currently enrolled in a talent program focused on becoming a specialist, with the goal of advancing to a senior-level role. I have a hard-working, autonomous profile and consider English my second language, enabling me to conduct in-depth technical discussions, write documentation, and collaborate internationally.",
     },
     pt: {
-      warm: "Trabalho na Bosch há 10 anos e construí uma base técnica forte nessa trajetória. Hoje participo de um programa de talentos voltado para a trilha de especialista, em vez de gestão de pessoas, com foco em avançar para um cargo sênior. Sou dedicado e autônomo no dia a dia e, mesmo com o inglês como segunda língua, trabalho com capacidade completa no idioma em conversas técnicas, documentação e colaboração.",
+      warm: "Trabalho na Bosch há 10 anos e construí uma base técnica forte nessa trajetória. Hoje participo de um programa de talentos voltado para a trilha de especialista, com foco em avançar para um cargo sênior. Sou dedicado e autônomo no dia a dia e considero o inglês minha segunda língua, o que me dá segurança para conduzir discussões técnicas mais aprofundadas, documentação e colaboração internacional.",
       professional:
-        "Trabalho na Bosch há 10 anos, onde construí uma base técnica sólida. Atualmente participo de um programa de talentos focado em me desenvolver como especialista, e não como líder de pessoas, com o objetivo de avançar para um nível sênior. Tenho perfil dedicado e autônomo e, embora o inglês seja minha segunda língua, atuo com capacidade profissional completa no idioma em discussões técnicas, documentação e colaboração internacional.",
+        "Trabalho na Bosch há 10 anos, onde construí uma base técnica sólida. Atualmente participo de um programa de talentos focado em me desenvolver como especialista, com o objetivo de avançar para um nível sênior. Tenho perfil dedicado e autônomo e considero o inglês minha segunda língua, por isso tenho capacidade de realizar discussões técnicas mais aprofundadas, documentação e colaboração internacional.",
     },
   };
 
@@ -417,10 +417,10 @@
   }) {
     const greeting = firstName
       ? lang === "pt"
-        ? `Olá, ${firstName}!`
+        ? `Oi, ${firstName}!`
         : `Hi ${firstName},`
       : lang === "pt"
-        ? "Olá!"
+        ? "Oi!"
         : "Hi,";
 
     const shortOpen = sourceObj.shortOpening[lang](company);
@@ -501,10 +501,10 @@
     // Block 2: Greeting
     const greeting = firstName
       ? lang === "pt"
-        ? `Olá, ${firstName},`
+        ? `Oi, ${firstName},`
         : `Hi ${firstName},`
       : lang === "pt"
-        ? "Olá,"
+        ? "Oi,"
         : "Hi,";
 
     // Block 3: Source + Context Hook
