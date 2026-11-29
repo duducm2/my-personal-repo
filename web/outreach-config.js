@@ -279,20 +279,33 @@
 
   const SOURCE_LIST = Object.values(SOURCES);
 
+  const PROFILE_BACKGROUND = {
+    en: {
+      warm: "I have worked at Bosch for 10 years and built a strong technical background along the way. Right now I am enrolled in a talent program focused on growing as a specialist rather than a people leader, aiming to step into a senior-level role. People count on me for being hard-working and autonomous, and while English is my second language, I work at full capacity in it for technical discussions, documentation, and daily collaboration.",
+      professional:
+        "I have worked at Bosch for 10 years, building a strong technical background. I am currently enrolled in a talent program focused on becoming a specialist rather than a people leader, with the goal of advancing to a senior-level role. I am hard-working and autonomous, and although English is my second language, I operate at full professional capacity in it across technical discussions, documentation, and international collaboration.",
+    },
+    pt: {
+      warm: "Trabalho na Bosch há 10 anos e construí uma base técnica forte nessa trajetória. Hoje participo de um programa de talentos voltado para a trilha de especialista, em vez de gestão de pessoas, com foco em avançar para um cargo sênior. Sou dedicado e autônomo no dia a dia e, mesmo com o inglês como segunda língua, trabalho com capacidade completa no idioma em conversas técnicas, documentação e colaboração.",
+      professional:
+        "Trabalho na Bosch há 10 anos, onde construí uma base técnica sólida. Atualmente participo de um programa de talentos focado em me desenvolver como especialista, e não como líder de pessoas, com o objetivo de avançar para um nível sênior. Tenho perfil dedicado e autônomo e, embora o inglês seja minha segunda língua, atuo com capacidade profissional completa no idioma em discussões técnicas, documentação e colaboração internacional.",
+    },
+  };
+
   const GOALS = {
     coffee_chat: {
       id: "coffee_chat",
       label: "Networking / Coffee Chat",
       cta: {
         en: {
-          warm: "Would you be open to a quick 15-minute chat sometime next week? No pressure at all if your schedule is full.",
+          warm: "To keep this more useful than a standard intro, I would be happy to share a quick technical case from my recent work or hear what technical challenge is top of mind for your team right now. Would you be open to a quick 15-minute chat sometime next week?",
           professional:
-            "If you have 15 minutes over the next couple of weeks, I would appreciate the chance to hear about your team's priorities.",
+            "To make this more than a cold note, I would be glad to share a short technical case from my work or hear which technical bottleneck is taking most of your team's focus right now. If you have 15 minutes over the next couple of weeks, I would appreciate the chance to connect.",
         },
         pt: {
-          warm: "Você toparia um papo rápido de 15 minutos na próxima semana? Sem pressa alguma se a agenda estiver cheia.",
+          warm: "Para deixar esse contato mais útil do que um oi genérico, posso dividir um caso técnico rápido do meu trabalho recente ou ouvir qual desafio técnico está no topo das prioridades do seu time. Você toparia um papo rápido de 15 minutos na próxima semana?",
           professional:
-            "Se tiver 15 minutos nas próximas semanas, gostaria de ouvir um pouco sobre as prioridades do seu time.",
+            "Para ir além de uma apresentação comum, posso compartilhar um caso técnico breve do meu trabalho ou ouvir qual gargalo técnico mais exige atenção do seu time hoje. Se tiver 15 minutos nas próximas semanas, gostaria de conversar.",
         },
       },
     },
@@ -303,22 +316,22 @@
         en: {
           warm: (c) =>
             c
-              ? `Are there any current or upcoming openings on your team at ${c} where this background could help?`
-              : "Are there any current or upcoming openings on your team where this background could help?",
+              ? `To make this concrete, I would be happy to walk through a short technical case connected to your team's work. Are there any current or upcoming openings on your team at ${c} where this background could help?`
+              : "To make this concrete, I would be happy to walk through a short technical case connected to your team's work. Are there any current or upcoming openings on your team where this background could help?",
           professional: (c) =>
             c
-              ? `Could you share whether your team at ${c} has open or planned roles aligned with this profile?`
-              : "Could you share whether your team has open or planned roles aligned with this profile?",
+              ? `To make this concrete, I would be glad to share a brief technical case tied to what your team is building. Could you share whether your team at ${c} has open or planned senior-track roles aligned with this profile?`
+              : "To make this concrete, I would be glad to share a brief technical case tied to what your team is building. Could you share whether your team has open or planned senior-track roles aligned with this profile?",
         },
         pt: {
           warm: (c) =>
             c
-              ? `Existe alguma vaga aberta ou prevista no seu time na ${c} em que esse perfil possa ajudar?`
-              : "Existe alguma vaga aberta ou prevista no seu time em que esse perfil possa ajudar?",
+              ? `Para tornar isso mais concreto, posso mostrar um caso técnico curto conectado ao trabalho do seu time. Existe alguma vaga aberta ou prevista no seu time na ${c} em que esse perfil possa ajudar?`
+              : "Para tornar isso mais concreto, posso mostrar um caso técnico curto conectado ao trabalho do seu time. Existe alguma vaga aberta ou prevista no seu time em que esse perfil possa ajudar?",
           professional: (c) =>
             c
-              ? `Você saberia dizer se há posições abertas ou previstas no seu time na ${c} com esse perfil?`
-              : "Você saberia dizer se há posições abertas ou previstas no seu time com esse perfil?",
+              ? `Para deixar o contato mais concreto, posso compartilhar um caso técnico breve ligado ao que o seu time constrói. Você saberia dizer se há posições abertas ou previstas no seu time na ${c} com esse perfil?`
+              : "Para deixar o contato mais concreto, posso compartilhar um caso técnico breve ligado ao que o seu time constrói. Você saberia dizer se há posições abertas ou previstas no seu time com esse perfil?",
         },
       },
     },
@@ -327,14 +340,14 @@
       label: "Portfolio Share",
       cta: {
         en: {
-          warm: "I wanted to put this portfolio on your radar in case it is useful for any upcoming projects.",
+          warm: "To make it easy to scan, the portfolio walks straight through real technical cases and outcomes. I wanted to put it on your radar in case it is useful for any upcoming projects.",
           professional:
-            "I am sharing my portfolio as a brief reference in case my background aligns with upcoming initiatives on your team.",
+            "To save you time, the portfolio highlights concrete technical cases with measurable outcomes. I am sharing it as a brief reference in case my background aligns with upcoming initiatives on your team.",
         },
         pt: {
-          warm: "Quis deixar esse portfólio no seu radar caso faça sentido para projetos futuros.",
+          warm: "Para poupar seu tempo, o portfólio vai direto aos casos técnicos e resultados reais. Quis deixar no seu radar caso faça sentido para projetos futuros.",
           professional:
-            "Compartilho meu portfólio como referência breve caso meu perfil faça sentido para futuras iniciativas do time.",
+            "Para facilitar a leitura, o portfólio traz casos técnicos concretos com resultados mensuráveis. Compartilho como referência breve caso meu perfil faça sentido para futuras iniciativas do time.",
         },
       },
     },
@@ -400,6 +413,7 @@
     pathObj,
     portfolioUrl,
     customHook,
+    includeProfileFacts,
   }) {
     const greeting = firstName
       ? lang === "pt"
@@ -410,11 +424,15 @@
         : "Hi,";
 
     const shortOpen = sourceObj.shortOpening[lang](company);
-    const shortPitch = pathObj.shortPitch[lang];
+    const shortPitch = includeProfileFacts
+      ? lang === "pt"
+        ? `10 anos na Bosch, trilha de especialista rumo a sênior, perfil autônomo e técnico.`
+        : `10 yrs at Bosch, specialist track toward senior, autonomous tech profile.`
+      : pathObj.shortPitch[lang];
     const portfolioLine =
       lang === "pt"
-        ? `Portfólio: ${portfolioUrl}`
-        : `Portfolio: ${portfolioUrl}`;
+        ? `Casos: ${portfolioUrl}`
+        : `Cases: ${portfolioUrl}`;
     const hook = formatHook(customHook);
 
     let candidate = [greeting, shortOpen, hook, shortPitch, portfolioLine]
@@ -445,6 +463,7 @@
       CAREER_PATHS[params.careerPath] || CAREER_PATHS["data-analyst"];
     const sourceObj = SOURCES[params.source] || SOURCES.linkedin_suggestions;
     const goalObj = GOALS[params.goal] || GOALS.coffee_chat;
+    const includeProfileFacts = params.includeProfileFacts !== false;
 
     const firstName = extractFirstName(
       person.firstName || person.full_name || person.name,
@@ -462,6 +481,7 @@
         pathObj,
         portfolioUrl,
         customHook,
+        includeProfileFacts,
       });
       return {
         subject: "",
@@ -492,7 +512,10 @@
     const hookSentence = formatHook(customHook);
     const contextBlock = [openingLine, hookSentence].filter(Boolean).join(" ");
 
-    // Block 4: Career Positioning + Portfolio Link
+    // Block 4: Background Facts + Career Positioning + Portfolio Link
+    const backgroundBlock = includeProfileFacts
+      ? PROFILE_BACKGROUND[lang][tone]
+      : "";
     const pitchLine = pathObj.pitch[lang][tone];
     const portfolioSentence =
       lang === "pt"
@@ -500,7 +523,7 @@
         : `You can see a few recent projects here: ${portfolioUrl}`;
     const positioningBlock = `${pitchLine} ${portfolioSentence}`;
 
-    // Block 5: Goal CTA + Sign-off
+    // Block 5: Goal CTA (with engaging element) + Sign-off
     const ctaTemplate = goalObj.cta[lang][tone];
     const ctaLine =
       typeof ctaTemplate === "function" ? ctaTemplate(company) : ctaTemplate;
@@ -508,14 +531,22 @@
 
     let body;
     if (channel === "email") {
-      body = [greeting, contextBlock, positioningBlock, ctaLine, signOff]
+      body = [
+        greeting,
+        contextBlock,
+        backgroundBlock,
+        positioningBlock,
+        ctaLine,
+        signOff,
+      ]
         .filter(Boolean)
         .join("\n\n");
     } else {
       // LinkedIn DM: tighter spacing, no subject
       body = [
         greeting,
-        `${contextBlock}\n${positioningBlock}`,
+        [contextBlock, backgroundBlock].filter(Boolean).join("\n"),
+        positioningBlock,
         ctaLine,
         signOff,
       ]
@@ -627,6 +658,7 @@
       source: inferSource(person),
       goal: isNetwork ? "coffee_chat" : "role_inquiry",
       customHook: "",
+      includeProfileFacts: true,
     };
   }
 

@@ -811,6 +811,9 @@
     const hookEl = document.getElementById("outreach-custom-hook");
     if (hookEl) hookEl.value = "";
 
+    const factsBox = document.getElementById("outreach-include-facts");
+    if (factsBox) factsBox.checked = outreachParams.includeProfileFacts !== false;
+
     const logBox = document.getElementById("outreach-log-contacted");
     if (logBox) {
       const st = cell(row.status) || "to-contact";
@@ -1216,6 +1219,14 @@
       ?.addEventListener("input", (e) => {
         if (!outreachParams) return;
         outreachParams.customHook = e.target.value;
+        outreachBodyEdited = false;
+        regenerateOutreach(true);
+      });
+    document
+      .getElementById("outreach-include-facts")
+      ?.addEventListener("change", (e) => {
+        if (!outreachParams) return;
+        outreachParams.includeProfileFacts = !!e.target.checked;
         outreachBodyEdited = false;
         regenerateOutreach(true);
       });
