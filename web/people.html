@@ -203,6 +203,26 @@
               </select>
             </label>
             <label class="company-edit-field">
+              <span class="company-research-label">Source</span>
+              <select id="people-edit-source" class="field-input">
+                <option value="">Not set</option>
+                <option value="alumni">Unicamp Alumni Portal</option>
+                <option value="linkedin_suggestions">LinkedIn Suggestions</option>
+                <option value="cold_discovery">Web Search / Cold Discovery</option>
+                <option value="event_mutual">Event / Mutual Connection</option>
+              </select>
+            </label>
+            <label class="company-edit-field">
+              <span class="company-research-label">Career path</span>
+              <select id="people-edit-career-path" class="field-input">
+                <option value="">Auto-detect</option>
+                <option value="data-analyst">Data Analyst</option>
+                <option value="ux-researcher">UX Researcher &amp; Design Tech</option>
+                <option value="product-owner">Product Owner</option>
+                <option value="digital-solution-architect">Digital Solution Architect</option>
+              </select>
+            </label>
+            <label class="company-edit-field">
               <span class="company-research-label">Notes</span>
               <textarea
                 id="people-edit-notes"
@@ -212,6 +232,13 @@
             </label>
           </div>
           <div class="job-modal-actions">
+            <button
+              type="button"
+              id="people-edit-craft"
+              class="save-btn"
+            >
+              Craft Message
+            </button>
             <a
               id="people-edit-open-link"
               class="nav-btn"
@@ -342,8 +369,178 @@
       </div>
     </dialog>
 
+    <dialog
+      id="people-outreach-modal"
+      class="company-modal outreach-modal"
+      aria-labelledby="outreach-modal-title"
+    >
+      <div class="company-modal-inner outreach-modal-inner">
+        <header class="company-modal-head">
+          <div class="outreach-head-meta">
+            <h2 id="outreach-modal-title" class="company-modal-title">
+              Craft Message
+            </h2>
+            <p id="outreach-person-meta" class="outreach-person-meta"></p>
+          </div>
+          <button
+            type="button"
+            id="outreach-close"
+            class="company-modal-close"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </header>
+        <div class="outreach-bento">
+          <div class="outreach-controls" aria-label="Message parameters">
+            <div class="outreach-control-row outreach-control-row-split">
+              <div class="outreach-field">
+                <span class="company-research-label">Language</span>
+                <div
+                  id="outreach-group-language"
+                  class="outreach-pills"
+                  role="group"
+                  aria-label="Language"
+                ></div>
+              </div>
+              <div class="outreach-field">
+                <span class="company-research-label">Tone</span>
+                <div
+                  id="outreach-group-tone"
+                  class="outreach-pills"
+                  role="group"
+                  aria-label="Tone"
+                ></div>
+              </div>
+            </div>
+            <div class="outreach-field">
+              <span class="company-research-label">Channel</span>
+              <div
+                id="outreach-group-channel"
+                class="outreach-pills"
+                role="group"
+                aria-label="Channel"
+              ></div>
+            </div>
+            <div class="outreach-field">
+              <span class="company-research-label">Career Path</span>
+              <div
+                id="outreach-group-careerPath"
+                class="outreach-pills"
+                role="group"
+                aria-label="Career Path"
+              ></div>
+            </div>
+            <div class="outreach-field">
+              <span class="company-research-label">Source</span>
+              <div
+                id="outreach-group-source"
+                class="outreach-pills"
+                role="group"
+                aria-label="Source"
+              ></div>
+            </div>
+            <div class="outreach-field">
+              <span class="company-research-label">Outreach Goal</span>
+              <div
+                id="outreach-group-goal"
+                class="outreach-pills"
+                role="group"
+                aria-label="Outreach Goal"
+              ></div>
+            </div>
+            <label class="outreach-field">
+              <span class="company-research-label">Custom Hook (optional)</span>
+              <input
+                type="text"
+                id="outreach-custom-hook"
+                class="field-input outreach-hook-input"
+                placeholder="e.g., your recent post on AI workflows"
+              />
+            </label>
+          </div>
+
+          <div class="outreach-preview-col">
+            <div id="outreach-subject-row" class="outreach-subject-row" hidden>
+              <label class="outreach-subject-field">
+                <span class="company-research-label">Subject</span>
+                <input
+                  type="text"
+                  id="outreach-subject-input"
+                  class="field-input"
+                />
+              </label>
+              <button
+                type="button"
+                id="outreach-copy-subject"
+                class="nav-btn outreach-copy-subject-btn"
+              >
+                Copy Subject
+              </button>
+            </div>
+
+            <div class="outreach-preview-head">
+              <div class="outreach-preview-head-left">
+                <span class="company-research-label">Live Preview</span>
+                <span
+                  id="outreach-edited-badge"
+                  class="outreach-edited-badge"
+                  hidden
+                  >Edited</span
+                >
+                <button
+                  type="button"
+                  id="outreach-reset-btn"
+                  class="outreach-reset-btn"
+                  hidden
+                >
+                  Reset
+                </button>
+              </div>
+              <span
+                id="outreach-char-counter"
+                class="outreach-char-counter"
+                aria-live="polite"
+              ></span>
+            </div>
+
+            <textarea
+              id="outreach-body-input"
+              class="field-input outreach-preview-textarea"
+              aria-label="Outreach message preview"
+            ></textarea>
+
+            <div class="outreach-actions">
+              <label class="outreach-log-toggle">
+                <input type="checkbox" id="outreach-log-contacted" checked />
+                <span>Mark as Contacted (Today)</span>
+              </label>
+              <button
+                type="button"
+                id="outreach-copy-message"
+                class="save-btn outreach-copy-btn"
+              >
+                Copy Message
+                <kbd class="btn-kbd">Ctrl+Enter</kbd>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div
+      id="people-toast"
+      class="people-toast"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <script src="career-path-icons.js"></script>
     <script src="card-nav.js"></script>
     <script src="help-app.js"></script>
+    <script src="outreach-config.js"></script>
     <script src="people-app.js"></script>
   </body>
 </html>

@@ -39,8 +39,18 @@
   let statusFilter = "";
   let kindFilter = "";
   let editingId = "";
+  let outreachPersonId = "";
+  let outreachParams = null;
+  let outreachBodyEdited = false;
+  let outreachSubjectEdited = false;
+  let toastTimer = null;
   const CARD_SEL = "#people-results .company-tile";
   const FILTER_SEL = "#people-filters";
+  const CRAFT_ICON_SVG =
+    '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M2.25 3.75h11.5v8.5H2.25z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>' +
+    '<path d="M2.5 4.25 8 8.5l5.5-4.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>' +
+    "</svg>";
 
   function cell(v) {
     return v == null ? "" : String(v);
@@ -173,6 +183,9 @@
       location: "",
       status: "to-contact",
       channel: "",
+      source: "",
+      career_path: "",
+      contacted_on: "",
       notes: "",
       found_on: today(),
     };
@@ -383,10 +396,13 @@
           statusBtn.type = "button";
           statusBtn.className = `person-status-toggle is-${statusId}`;
           statusBtn.textContent = status ? status.label : "To contact";
+          const contactedNote = cell(row.contacted_on)
+            ? `Last contacted: ${cell(row.contacted_on)} · `
+            : "";
           statusBtn.title =
             statusId === "replied" || statusId === "paused"
-              ? `${statusBtn.textContent} (preserved; edit in modal)`
-              : "Toggle To contact / Contacted (Alt+T)";
+              ? `${contactedNote}${statusBtn.textContent} (preserved; edit in modal)`
+              : `${contactedNote}Toggle To contact / Contacted (Alt+T)`;
           statusBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             toggleContactStatus(row.id, "button");
@@ -412,7 +428,17 @@
             setDirty(true);
           });
 
-          controls.append(statusBtn, channelSelect);
+          const craftBtn = document.createElement("button");
+          craftBtn.type = "button";
+          craftBtn.className = "person-craft-btn";
+          craftBtn.innerHTML = `${CRAFT_ICON_SVG}<span>Craft Message</span>`;
+          craftBtn.title = "Craft outreach message (Alt+M)";
+          craftBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openOutreach(row.id);
+          });
+
+          controls.append(statusBtn, channelSelect, craftBtn);
           card.append(badge, title, meta, controls);
           card.addEventListener("click", (e) => {
             if (e.target.closest(".person-card-controls")) return;
@@ -503,6 +529,10 @@
       cell(document.getElementById("people-edit-status")?.value) ||
       "to-contact";
     row.channel = cell(document.getElementById("people-edit-channel")?.value);
+    row.source = cell(document.getElementById("people-edit-source")?.value);
+    row.career_path = cell(
+      document.getElementById("people-edit-career-path")?.value,
+    );
     row.notes = cell(document.getElementById("people-edit-notes")?.value);
     const openingSelect = document.getElementById("people-edit-openings");
     row.opening_ids = openingSelect
@@ -538,6 +568,14 @@
     if (channelEl) {
       const ch = cell(row.channel).toLowerCase();
       channelEl.value = CHANNELS.some((c) => c.id === ch) ? ch : "";
+    }
+    const sourceEl = document.getElementById("people-edit-source");
+    if (sourceEl) {
+      sourceEl.value = cell(row.source);
+    }
+    const careerPathEl = document.getElementById("people-edit-career-path");
+    if (careerPathEl) {
+      careerPathEl.value = cell(row.career_path);
     }
     document.getElementById("people-edit-notes").value = cell(row.notes);
     fillOpeningSelect(
@@ -580,6 +618,279 @@
     document.getElementById("people-edit-modal")?.close();
     setDirty(true);
     render();
+  }
+
+  function showToast(message, isError = false) {
+    const el = document.getElementById("people-toast");
+    if (!el) return;
+    el.textContent = message;
+    el.classList.toggle("is-error", !!isError);
+    el.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove("is-visible");
+      toastTimer = null;
+    }, 2600);
+  }
+
+  async function copyToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {
+        // Fall through to execCommand fallback
+      }
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-9999px";
+    ta.style.left = "-9999px";
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  function profileOverrides() {
+    if (Array.isArray(collections.profile) && collections.profile.length) {
+      return collections.profile[0];
+    }
+    return null;
+  }
+
+  function outreachPersonPayload(row) {
+    const comp = companyLabel(row);
+    return {
+      full_name: cell(row.full_name),
+      company: comp === "No company" ? "" : comp,
+      headline: cell(row.headline),
+      source: cell(row.source),
+      career_path: cell(row.career_path),
+    };
+  }
+
+  function updateOutreachEditedUi() {
+    const edited = outreachBodyEdited || outreachSubjectEdited;
+    const badge = document.getElementById("outreach-edited-badge");
+    const resetBtn = document.getElementById("outreach-reset-btn");
+    if (badge) badge.hidden = !edited;
+    if (resetBtn) resetBtn.hidden = !edited;
+  }
+
+  function updateOutreachCounter() {
+    const counter = document.getElementById("outreach-char-counter");
+    const bodyEl = document.getElementById("outreach-body-input");
+    if (!counter || !bodyEl || !outreachParams) return;
+    const len = bodyEl.value.length;
+    const isInvite = outreachParams.channel === "linkedin_invite";
+    if (isInvite) {
+      counter.textContent = `${len} / 300`;
+      counter.classList.add("is-limit-active");
+      counter.classList.toggle("is-over", len > 300);
+    } else {
+      counter.textContent = `${len} chars`;
+      counter.classList.remove("is-limit-active", "is-over");
+    }
+  }
+
+  function renderOutreachPillGroup(containerId, items, paramKey, usePathIcons = false) {
+    const host = document.getElementById(containerId);
+    if (!host || !outreachParams) return;
+    host.replaceChildren();
+    for (const item of items) {
+      const active = outreachParams[paramKey] === item.id;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "outreach-pill" + (active ? " is-active" : "");
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+
+      const check = document.createElement("span");
+      check.className = "outreach-pill-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "✓";
+      btn.append(check);
+
+      if (usePathIcons && window.CareerPathIcons) {
+        const icon = window.CareerPathIcons.pathIconNode(item.id);
+        if (icon) btn.append(icon);
+      }
+
+      const label = document.createElement("span");
+      label.textContent = item.label;
+      btn.append(label);
+
+      btn.addEventListener("click", () => {
+        if (outreachParams[paramKey] === item.id) return;
+        outreachParams[paramKey] = item.id;
+        outreachBodyEdited = false;
+        outreachSubjectEdited = false;
+        renderAllOutreachPills();
+        regenerateOutreach(true);
+      });
+      host.append(btn);
+    }
+  }
+
+  function renderAllOutreachPills() {
+    const eng = window.OutreachEngine;
+    if (!eng || !outreachParams) return;
+    renderOutreachPillGroup("outreach-group-language", eng.LANGUAGES, "language");
+    renderOutreachPillGroup("outreach-group-tone", eng.TONES, "tone");
+    renderOutreachPillGroup("outreach-group-channel", eng.CHANNELS, "channel");
+    renderOutreachPillGroup(
+      "outreach-group-careerPath",
+      eng.CAREER_PATH_LIST,
+      "careerPath",
+      true,
+    );
+    renderOutreachPillGroup("outreach-group-source", eng.SOURCE_LIST, "source");
+    renderOutreachPillGroup("outreach-group-goal", eng.GOAL_LIST, "goal");
+  }
+
+  function regenerateOutreach(force = false) {
+    const eng = window.OutreachEngine;
+    const row = people.find((p) => cell(p.id) === outreachPersonId);
+    if (!eng || !row || !outreachParams) return;
+
+    const result = eng.buildOutreachMessage(
+      outreachPersonPayload(row),
+      outreachParams,
+      profileOverrides(),
+    );
+
+    const subjectRow = document.getElementById("outreach-subject-row");
+    const subjectInput = document.getElementById("outreach-subject-input");
+    const bodyInput = document.getElementById("outreach-body-input");
+
+    if (subjectRow) subjectRow.hidden = outreachParams.channel !== "email";
+    if (subjectInput && (force || !outreachSubjectEdited)) {
+      subjectInput.value = result.subject;
+    }
+    if (bodyInput && (force || !outreachBodyEdited)) {
+      bodyInput.value = result.body;
+    }
+    updateOutreachEditedUi();
+    updateOutreachCounter();
+  }
+
+  function openOutreach(id) {
+    const eng = window.OutreachEngine;
+    const row = people.find((p) => cell(p.id) === id);
+    if (!eng || !row) return;
+    outreachPersonId = id;
+    const companyObj = companyById(row.company_key);
+    const linkedOpenings = splitIds(row.opening_ids)
+      .map((oid) => openings().find((o) => cell(o.id) === oid))
+      .filter(Boolean);
+
+    outreachParams = eng.inferDefaultsFromPerson(row, companyObj, linkedOpenings);
+    outreachBodyEdited = false;
+    outreachSubjectEdited = false;
+
+    const metaEl = document.getElementById("outreach-person-meta");
+    if (metaEl) {
+      const comp = companyLabel(row);
+      metaEl.textContent = [
+        cell(row.full_name) || "Unnamed",
+        cell(row.headline),
+        comp !== "No company" ? comp : "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+    }
+
+    const hookEl = document.getElementById("outreach-custom-hook");
+    if (hookEl) hookEl.value = "";
+
+    const logBox = document.getElementById("outreach-log-contacted");
+    if (logBox) {
+      const st = cell(row.status) || "to-contact";
+      logBox.checked = st === "to-contact";
+    }
+
+    renderAllOutreachPills();
+    regenerateOutreach(true);
+    document.getElementById("people-outreach-modal")?.showModal();
+  }
+
+  function closeOutreach() {
+    outreachPersonId = "";
+    const dialog = document.getElementById("people-outreach-modal");
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  async function copyOutreachSubject() {
+    const subject = cell(document.getElementById("outreach-subject-input")?.value);
+    if (!subject) return;
+    const ok = await copyToClipboard(subject);
+    showToast(
+      ok ? "Subject copied to clipboard" : "Could not copy subject",
+      !ok,
+    );
+  }
+
+  async function copyOutreachMessage() {
+    const body = cell(document.getElementById("outreach-body-input")?.value);
+    if (!body) return;
+    const ok = await copyToClipboard(body);
+    if (!ok) {
+      showToast("Could not copy to clipboard", true);
+      return;
+    }
+
+    const row = people.find((p) => cell(p.id) === outreachPersonId);
+    const logBox = document.getElementById("outreach-log-contacted");
+    const shouldMarkContacted = !!logBox?.checked;
+    let changed = false;
+
+    if (row && outreachParams) {
+      if (outreachParams.source && cell(row.source) !== outreachParams.source) {
+        row.source = outreachParams.source;
+        changed = true;
+      }
+      if (
+        outreachParams.careerPath &&
+        cell(row.career_path) !== outreachParams.careerPath
+      ) {
+        row.career_path = outreachParams.careerPath;
+        changed = true;
+      }
+      const mappedChannel =
+        outreachParams.channel === "email" ? "email" : "linkedin";
+      if (!cell(row.channel) || shouldMarkContacted) {
+        if (cell(row.channel) !== mappedChannel) {
+          row.channel = mappedChannel;
+          changed = true;
+        }
+      }
+      if (shouldMarkContacted) {
+        const currentStatus = cell(row.status) || "to-contact";
+        if (currentStatus !== "replied" && currentStatus !== "paused") {
+          row.status = "contacted";
+        }
+        row.contacted_on = today();
+        changed = true;
+      }
+      if (changed) {
+        setDirty(true);
+        render();
+      }
+    }
+
+    showToast(
+      shouldMarkContacted
+        ? "Copied to clipboard · Marked as Contacted (Today)"
+        : "Copied to clipboard",
+    );
   }
 
   function selectedKind(id) {
@@ -856,6 +1167,8 @@
       "people-edit-location",
       "people-edit-status",
       "people-edit-channel",
+      "people-edit-source",
+      "people-edit-career-path",
       "people-edit-notes",
     ];
     for (const fid of editFields) {
@@ -885,6 +1198,61 @@
         if (e.target === importDialog) importDialog.close();
       });
     }
+
+    const outreachDialog = document.getElementById("people-outreach-modal");
+    if (outreachDialog) {
+      outreachDialog.addEventListener("click", (e) => {
+        if (e.target === outreachDialog) closeOutreach();
+      });
+      outreachDialog.addEventListener("close", () => {
+        outreachPersonId = "";
+      });
+    }
+    document
+      .getElementById("outreach-close")
+      ?.addEventListener("click", closeOutreach);
+    document
+      .getElementById("outreach-custom-hook")
+      ?.addEventListener("input", (e) => {
+        if (!outreachParams) return;
+        outreachParams.customHook = e.target.value;
+        outreachBodyEdited = false;
+        regenerateOutreach(true);
+      });
+    document
+      .getElementById("outreach-body-input")
+      ?.addEventListener("input", () => {
+        outreachBodyEdited = true;
+        updateOutreachEditedUi();
+        updateOutreachCounter();
+      });
+    document
+      .getElementById("outreach-subject-input")
+      ?.addEventListener("input", () => {
+        outreachSubjectEdited = true;
+        updateOutreachEditedUi();
+      });
+    document
+      .getElementById("outreach-reset-btn")
+      ?.addEventListener("click", () => {
+        outreachBodyEdited = false;
+        outreachSubjectEdited = false;
+        regenerateOutreach(true);
+      });
+    document
+      .getElementById("outreach-copy-subject")
+      ?.addEventListener("click", () => void copyOutreachSubject());
+    document
+      .getElementById("outreach-copy-message")
+      ?.addEventListener("click", () => void copyOutreachMessage());
+    document
+      .getElementById("people-edit-craft")
+      ?.addEventListener("click", () => {
+        const id = editingId;
+        if (!id) return;
+        closeEditor();
+        openOutreach(id);
+      });
     document
       .getElementById("people-edit-delete")
       ?.addEventListener("click", deleteEditing);
@@ -912,6 +1280,13 @@
         const editDlg = document.getElementById("people-edit-modal");
         const promptDlg = document.getElementById("people-prompt-modal");
         const importDlg = document.getElementById("people-import-modal");
+        const outreachDlg = document.getElementById("people-outreach-modal");
+        if (outreachDlg?.open) {
+          event.preventDefault();
+          event.stopPropagation();
+          closeOutreach();
+          return;
+        }
         if (editDlg?.open) {
           event.preventDefault();
           event.stopPropagation();
@@ -948,6 +1323,7 @@
         "people-prompt-modal",
         "people-import-modal",
         "people-edit-modal",
+        "people-outreach-modal",
       ].some((id) => document.getElementById(id)?.open);
       const typing = isTypingTarget(document.activeElement);
 
@@ -955,7 +1331,13 @@
         (event.ctrlKey || event.metaKey || event.shiftKey) &&
         event.key === "Enter"
       ) {
-        if (document.getElementById("people-edit-modal")?.open) {
+        if (
+          (event.ctrlKey || event.metaKey) &&
+          document.getElementById("people-outreach-modal")?.open
+        ) {
+          event.preventDefault();
+          void copyOutreachMessage();
+        } else if (document.getElementById("people-edit-modal")?.open) {
           event.preventDefault();
           closeEditor();
         } else if (document.getElementById("people-prompt-modal")?.open) {
@@ -1056,6 +1438,23 @@
         if (card?.dataset.id) {
           event.preventDefault();
           toggleContactStatus(card.dataset.id, "card");
+          return;
+        }
+      }
+
+      if (
+        event.altKey &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.shiftKey &&
+        (event.code === "KeyM" || (event.key || "").toLowerCase() === "m") &&
+        !modalOpen &&
+        !typing
+      ) {
+        const card = document.activeElement?.closest(CARD_SEL);
+        if (card?.dataset.id) {
+          event.preventDefault();
+          openOutreach(card.dataset.id);
           return;
         }
       }
