@@ -315,8 +315,14 @@ const viewer = document.getElementById("viewer");
 const viewerImg = document.getElementById("viewer-img");
 const viewerCap = document.getElementById("viewer-cap");
 
-function openImageViewer(src, alt, caption) {
+function isAnimatedGif(src) {
+  return typeof src === "string" && /\.gif(?:\?|$)/i.test(src);
+}
+
+function openImageViewer(src, alt, caption, opts) {
   if (!viewer || !viewerImg) return;
+  const wide = Boolean((opts && opts.wide) || isAnimatedGif(src));
+  viewer.classList.toggle("is-wide", wide);
   viewerImg.src = src;
   viewerImg.alt = alt || "";
   if (viewerCap) viewerCap.textContent = caption || alt || "";
@@ -533,16 +539,21 @@ function openDeliverableModal(item) {
         ? "deliverable-modal-gallery single"
         : "deliverable-modal-gallery";
     mediaList.forEach((m) => {
+      const resolvedSrc = resolveMedia(m.src);
+      const gif = isAnimatedGif(resolvedSrc) || isAnimatedGif(m.src);
       const fig = document.createElement("figure");
-      fig.className = "deliverable-modal-fig";
+      fig.className = gif
+        ? "deliverable-modal-fig is-prototype-wide"
+        : "deliverable-modal-fig";
       const img = document.createElement("img");
-      img.src = resolveMedia(m.src);
+      img.src = resolvedSrc;
       img.alt = m.alt || item.title;
       img.addEventListener("click", () => {
         openImageViewer(
           img.currentSrc || img.src,
           img.alt,
           m.caption || img.alt,
+          { wide: gif },
         );
       });
       fig.append(img);
@@ -680,30 +691,101 @@ function renderFeaturedCaseStudy() {
   card.append(copyCol);
 
   if (mediaList.length > 0) {
-    const gallery = document.createElement("div");
-    gallery.className = "featured-gallery";
+    const animatedItems = [];
+    const staticItems = [];
     mediaList.forEach((m) => {
-      const fig = document.createElement("figure");
-      fig.className = "featured-figure";
+      const resolvedSrc = resolveMedia(m.src);
+      if (isAnimatedGif(resolvedSrc) || isAnimatedGif(m.src)) {
+        animatedItems.push({ ...m, resolvedSrc });
+      } else {
+        staticItems.push({ ...m, resolvedSrc });
+      }
+    });
+
+    animatedItems.forEach((m) => {
+      const showcase = document.createElement("figure");
+      showcase.className = "featured-prototype-showcase";
+
+      const bar = document.createElement("div");
+      bar.className = "featured-prototype-bar";
+
+      const tag = document.createElement("span");
+      tag.className = "featured-prototype-tag";
+      const dot = document.createElement("span");
+      dot.className = "featured-prototype-dot";
+      dot.setAttribute("aria-hidden", "true");
+      tag.append(
+        dot,
+        document.createTextNode(
+          lang === "pt"
+            ? "Protótipo Interativo · Fluxo Multi-Perfil Animado (GIF)"
+            : "Interactive Prototype · Live Multi-Role Walkthrough (GIF)",
+        ),
+      );
+
+      const hint = document.createElement("span");
+      hint.className = "featured-prototype-hint";
+      hint.textContent =
+        lang === "pt"
+          ? "Clique para ampliar os detalhes em tela cheia"
+          : "Click to expand full-screen for details";
+
+      bar.append(tag, hint);
+
+      const frame = document.createElement("div");
+      frame.className = "featured-prototype-frame";
       const img = document.createElement("img");
-      img.src = resolveMedia(m.src);
+      img.src = m.resolvedSrc;
       img.alt = m.alt || spec.title;
       img.addEventListener("click", () => {
         openImageViewer(
           img.currentSrc || img.src,
           img.alt,
           m.caption || img.alt,
+          { wide: true },
         );
       });
-      fig.append(img);
+      frame.append(img);
+
+      showcase.append(bar, frame);
       if (m.caption) {
         const cap = document.createElement("figcaption");
         cap.textContent = m.caption;
-        fig.append(cap);
+        showcase.append(cap);
       }
-      gallery.append(fig);
+      card.append(showcase);
     });
-    card.append(gallery);
+
+    if (staticItems.length > 0) {
+      const gallery = document.createElement("div");
+      gallery.className = "featured-gallery";
+      staticItems.forEach((m) => {
+        const fig = document.createElement("figure");
+        const isWideDiagram = /cloud-of-tools/i.test(m.src);
+        fig.className = isWideDiagram
+          ? "featured-figure is-wide-diagram"
+          : "featured-figure";
+        const img = document.createElement("img");
+        img.src = m.resolvedSrc;
+        img.alt = m.alt || spec.title;
+        img.addEventListener("click", () => {
+          openImageViewer(
+            img.currentSrc || img.src,
+            img.alt,
+            m.caption || img.alt,
+            { wide: isWideDiagram },
+          );
+        });
+        fig.append(img);
+        if (m.caption) {
+          const cap = document.createElement("figcaption");
+          cap.textContent = m.caption;
+          fig.append(cap);
+        }
+        gallery.append(fig);
+      });
+      card.append(gallery);
+    }
   }
 
   host.append(card);

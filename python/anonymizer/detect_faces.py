@@ -40,7 +40,7 @@ def detect_face_regions(image_path: Path) -> list[dict[str, Any]]:
         if faces is not None:
             for f in faces:
                 boxes.append((int(f[0]), int(f[1]), int(f[2]), int(f[3])))
-    else:
+    elif hasattr(cv2, "CascadeClassifier") and hasattr(cv2, "data"):
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
         cascade_path = cv2.data.haarcascades + "haarcascade_frontalface_default.xml"
         cascade = cv2.CascadeClassifier(cascade_path)

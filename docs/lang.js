@@ -95,16 +95,16 @@ const UI = {
         "This project brings together everything I do best: leading a team of 3 researchers across 20+ interviews, 4+ focus groups, and a global survey to align stakeholders with empirical data, while acting as Product Owner to build a real platform solution.",
       pillars: [
         {
-          label: "01 · Research Leadership & Stakeholders",
-          text: "Acted as Research Lead guiding 3 other researchers through 20+ stakeholder interviews and 4+ focus group sessions, alongside a global survey, coding matrices, concentric stakeholder mapping, and an as-is service blueprint exposing 240-row parallel Excel workarounds.",
+          label: "01 · Research Leadership & Ecosystem Context",
+          text: "Acted as Research Lead guiding 3 other researchers through 20+ stakeholder interviews, 4+ focus groups, a global survey, a 22-tool Ecosystem Cloud of adjacent tools around the central platform, and an as-is service blueprint exposing 240-row parallel Excel workarounds.",
         },
         {
-          label: "02 · Data & Quant Evidence",
-          text: "Combined survey data with a heuristic audit of 8 core screens (33 flaws quantified) and baseline-to-target KPI tracking.",
+          label: "02 · Data, Criticality & Quant Evidence",
+          text: "Combined survey data and Straussian Grounded Theory coding with an 11-screen heuristic audit, a 103-observation manual audit, and an Impact × Frequency Criticality Matrix ranking Critical, High, and Medium issues.",
         },
         {
-          label: "03 · Product Ownership & Solution",
-          text: "Built the PracticeHub UX portal (offerings, personas, opportunities, KPIs) and shaped unified governance with projected savings of 150k EUR/quarter and 240h/month.",
+          label: "03 · Product Ownership, Prioritization & Prototype",
+          text: "Prioritized engineering work via a Value vs. Effort Opportunity Backlog (Now / Next / Later), built the PracticeHub UX portal and a 5-module interactive multi-role prototype, projecting 150k EUR/quarter and 240h/month in savings.",
         },
       ],
     },
@@ -162,27 +162,27 @@ const UI = {
           },
           {
             src: "../media/x-tower-as-is-journey.png",
-            alt: "X-Tower as-is service blueprint across User, Frontstage, Backstage, and Support",
+            alt: "BeaconTower as-is service blueprint across User, Frontstage, Backstage, and Support",
             caption: "As-is journey service blueprint",
           },
           {
             src: "../media/x-tower-stakeholders.png",
-            alt: "Concentric stakeholder map for X-Tower showing Core team, Core user, Direct and Indirect stakeholders",
+            alt: "Concentric stakeholder map for BeaconTower showing Core team, Core user, Direct and Indirect stakeholders",
             caption: "Stakeholder proximity map",
           },
           {
             src: "../media/x-tower-plan.png",
-            alt: "5-phase UX research and design plan timeline for X-Tower",
+            alt: "5-phase UX research and design plan timeline for BeaconTower",
             caption: "5-phase UX research plan",
           },
           {
             src: "../media/x-tower-survey.png",
-            alt: "X-Tower Microsoft Forms survey invitation and structured question insights",
+            alt: "BeaconTower stakeholder survey invitation and structured question insights",
             caption: "Stakeholder survey & insight mapping",
           },
           {
             src: "../media/x-tower-interviews.png",
-            alt: "Cross-participant interview matrix for X-Tower research",
+            alt: "Cross-participant interview matrix for BeaconTower research",
             caption: "Interview coding matrix",
           },
           {
@@ -1021,16 +1021,16 @@ const UI = {
         "Este projeto reúne o melhor do meu trabalho: liderar uma equipe de 3 pesquisadores em mais de 20 entrevistas, mais de 4 grupos focais e survey global para alinhar stakeholders com dados empíricos, atuando como Product Owner na construção de uma solução real.",
       pillars: [
         {
-          label: "01 · Liderança em Pesquisa & Stakeholders",
-          text: "Atuei como Research Lead orientando outros 3 pesquisadores em mais de 20 entrevistas com stakeholders e mais de 4 sessões de grupos focais, além de survey global, matriz de codificação, mapeamento concêntrico e service blueprint as-is expondo planilhas paralelas de 240 linhas.",
+          label: "01 · Liderança em Pesquisa & Ecossistema",
+          text: "Atuei como Research Lead orientando outros 3 pesquisadores em mais de 20 entrevistas, 4+ grupos focais, survey global, Nuvem de Ecossistema de 22 ferramentas adjacentes à plataforma central e service blueprint as-is expondo planilhas paralelas de 240 linhas.",
         },
         {
-          label: "02 · Dados & Evidência Quantitativa",
-          text: "Combinei os dados do survey com avaliação heurística de 8 telas centrais (33 falhas quantificadas) e acompanhamento de KPIs da linha de base à meta.",
+          label: "02 · Dados, Criticidade & Evidência Quantitativa",
+          text: "Combinei survey e Grounded Theory Straussiana com avaliação heurística de 11 telas, auditoria de 103 observações em manuais e Matriz de Criticidade (Impacto × Frequência) classificando gargalos Críticos, Altos e Médios.",
         },
         {
-          label: "03 · Product Ownership & Solução",
-          text: "Construí o portal PracticeHub (ofertas, personas, oportunidades e KPIs) e estruturei a governança com economia projetada de 150 mil EUR/trimestre e 240h/mês.",
+          label: "03 · Product Ownership, Priorização & Protótipo",
+          text: "Priorizei o backlog de engenharia via Matriz de Oportunidades (Valor vs. Esforço: Agora / Próximo / Depois), construí o portal PracticeHub e o protótipo interativo multi-perfil em 5 módulos, projetando economia de 150 mil EUR/trimestre e 240h/mês.",
         },
       ],
     },
@@ -1088,27 +1088,27 @@ const UI = {
           },
           {
             src: "../media/x-tower-as-is-journey.png",
-            alt: "Service blueprint da jornada atual do X-Tower em User, Frontstage, Backstage e Support",
+            alt: "Service blueprint da jornada atual do BeaconTower em User, Frontstage, Backstage e Support",
             caption: "Service blueprint da jornada atual (as-is)",
           },
           {
             src: "../media/x-tower-stakeholders.png",
-            alt: "Mapa concêntrico de stakeholders do X-Tower com Core team, Core user, diretos e indiretos",
+            alt: "Mapa concêntrico de stakeholders do BeaconTower com Core team, Core user, diretos e indiretos",
             caption: "Mapa de proximidade de stakeholders",
           },
           {
             src: "../media/x-tower-plan.png",
-            alt: "Cronograma em 5 fases do plano de pesquisa e design UX do X-Tower",
+            alt: "Cronograma em 5 fases do plano de pesquisa e design UX do BeaconTower",
             caption: "Plano de pesquisa UX em 5 fases",
           },
           {
             src: "../media/x-tower-survey.png",
-            alt: "Convite de survey no Microsoft Forms e mapeamento de insights do X-Tower",
+            alt: "Convite de survey e mapeamento de insights do BeaconTower",
             caption: "Survey com stakeholders e mapeamento de insights",
           },
           {
             src: "../media/x-tower-interviews.png",
-            alt: "Matriz de codificação de entrevistas entre participantes do X-Tower",
+            alt: "Matriz de codificação de entrevistas entre participantes do BeaconTower",
             caption: "Matriz de codificação de entrevistas",
           },
           {

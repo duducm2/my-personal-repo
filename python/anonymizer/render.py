@@ -97,7 +97,7 @@ def _region_mask(size: tuple[int, int], region: dict[str, Any]) -> Image.Image:
     return mask
 
 
-def _effect_pixelate(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int) -> Image.Image:
+def _patch_pixelate(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int) -> Image.Image:
     x0, y0, x1, y1 = bbox
     cw, ch = max(1, x1 - x0), max(1, y1 - y0)
     crop = img.crop(bbox)
@@ -106,13 +106,10 @@ def _effect_pixelate(img: Image.Image, bbox: tuple[int, int, int, int], region: 
         block = max(block, int(round(ch * 0.6)))
     small_w = max(1, cw // block)
     small_h = max(1, ch // block)
-    pix = crop.resize((small_w, small_h), Image.Resampling.BILINEAR).resize((cw, ch), Image.Resampling.NEAREST)
-    out = img.copy()
-    out.paste(pix, (x0, y0))
-    return out
+    return crop.resize((small_w, small_h), Image.Resampling.BILINEAR).resize((cw, ch), Image.Resampling.NEAREST)
 
 
-def _effect_blur(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int) -> Image.Image:
+def _patch_blur(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int) -> Image.Image:
     x0, y0, x1, y1 = bbox
     cw, ch = max(1, x1 - x0), max(1, y1 - y0)
     pad = max(12, int(round(min(cw, ch) * 0.25)))
@@ -121,36 +118,31 @@ def _effect_blur(img: Image.Image, bbox: tuple[int, int, int, int], region: dict
     crop = img.crop((px0, py0, px1, py1))
     radius = max(8, int(round(min(cw, ch) * (0.12 + 0.04 * strength))))
     blurred = crop.filter(ImageFilter.GaussianBlur(radius=radius))
-    inner = blurred.crop((x0 - px0, y0 - py0, x1 - px0, y1 - py0))
-    out = img.copy()
-    out.paste(inner, (x0, y0))
-    return out
+    return blurred.crop((x0 - px0, y0 - py0, x1 - px0, y1 - py0))
 
 
-def _effect_solid(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int) -> Image.Image:
-    out = img.copy()
-    draw = ImageDraw.Draw(out)
+def _patch_solid(bbox: tuple[int, int, int, int], region: dict[str, Any]) -> Image.Image:
+    x0, y0, x1, y1 = bbox
+    cw, ch = max(1, x1 - x0), max(1, y1 - y0)
     fill = tuple(region.get("color") or (28, 25, 23))
-    draw.rectangle(bbox, fill=fill)
-    return out
+    return Image.new("RGB", (cw, ch), fill)
 
 
-def _effect_lorem(img: Image.Image, bbox: tuple[int, int, int, int], region: dict[str, Any], strength: int, idx: int) -> Image.Image:
+def _patch_lorem(img: Image.Image, bbox: tuple[int, int, int, int], idx: int) -> Image.Image:
     x0, y0, x1, y1 = bbox
     cw, ch = max(1, x1 - x0), max(1, y1 - y0)
     bg = _sample_border_color(img, bbox)
     fg = _contrast_color(bg)
-    out = img.copy()
-    draw = ImageDraw.Draw(out)
-    draw.rectangle(bbox, fill=bg)
+    patch = Image.new("RGB", (cw, ch), bg)
+    draw = ImageDraw.Draw(patch)
     font_size = max(8, int(round(ch * 0.72)))
     font = _load_font(font_size)
     text = _lorem_for_width(draw, font, max(10, cw - 4), idx)
     tb = draw.textbbox((0, 0), text, font=font)
     th = tb[3] - tb[1]
-    ty = y0 + max(0, (ch - th) // 2) - tb[1]
-    draw.text((x0 + 2, ty), text, font=font, fill=fg)
-    return out
+    ty = max(0, (ch - th) // 2) - tb[1]
+    draw.text((2, ty), text, font=font, fill=fg)
+    return patch
 
 
 def apply_regions_to_frame(
@@ -168,21 +160,41 @@ def apply_regions_to_frame(
         radius = max(10, int(round(min(img.size) * (0.015 * strength))))
         return img.filter(ImageFilter.GaussianBlur(radius=radius))
 
+    iw, ih = img.size
     for idx, region in enumerate(regions):
-        mask = _region_mask(img.size, region)
-        bbox = mask.getbbox()
-        if not bbox:
-            continue
+        rtype = region.get("type", "rect")
         effect = region.get("effect", "pixelate")
-        if effect == "solid":
-            patched = _effect_solid(img, bbox, region, strength)
-        elif effect == "blur":
-            patched = _effect_blur(img, bbox, region, strength)
-        elif effect == "lorem":
-            patched = _effect_lorem(img, bbox, region, strength, idx)
+
+        if rtype == "rect":
+            x0 = max(0, min(iw, int(round(region["x"]))))
+            y0 = max(0, min(ih, int(round(region["y"]))))
+            x1 = max(x0, min(iw, x0 + max(1, int(round(region["w"])))))
+            y1 = max(y0, min(ih, y0 + max(1, int(round(region["h"])))))
+            if x1 <= x0 or y1 <= y0:
+                continue
+            bbox = (x0, y0, x1, y1)
+            crop_mask = None
         else:
-            patched = _effect_pixelate(img, bbox, region, strength)
-        img.paste(patched, (0, 0), mask)
+            full_mask = _region_mask(img.size, region)
+            bbox = full_mask.getbbox()
+            if not bbox:
+                continue
+            x0, y0, x1, y1 = bbox
+            crop_mask = full_mask.crop(bbox)
+
+        if effect == "solid":
+            patch = _patch_solid(bbox, region)
+        elif effect == "blur":
+            patch = _patch_blur(img, bbox, region, strength)
+        elif effect == "lorem":
+            patch = _patch_lorem(img, bbox, idx)
+        else:
+            patch = _patch_pixelate(img, bbox, region, strength)
+
+        if crop_mask is not None:
+            img.paste(patch, (x0, y0), crop_mask)
+        else:
+            img.paste(patch, (x0, y0))
 
     return img
 
@@ -245,25 +257,21 @@ def render_anonymized_bytes(image_path: Path, recipe: dict[str, Any]) -> tuple[b
         loop = int(raw.info.get("loop", 0))
         durations: list[int] = []
         paletted_frames: list[Image.Image] = []
-        master_palette_img: Image.Image | None = None
 
         for idx, frame in enumerate(ImageSequence.Iterator(raw)):
             durations.append(int(frame.info.get("duration", raw.info.get("duration", 100))))
             rgb_frame = frame.convert("RGB")
+            rgb_frame.info.clear()
             anon_rgb = apply_regions_to_frame(
                 rgb_frame,
                 _regions_for_frame(recipe, idx),
                 method=method,
                 strength=strength,
             )
-            if master_palette_img is None:
-                # Quantize each frame cleanly with adaptive median-cut palette without dither noise on crisp UI
-                q = anon_rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-                master_palette_img = q
-                paletted_frames.append(q)
-            else:
-                q = anon_rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-                paletted_frames.append(q)
+            q = anon_rgb.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)
+            q.info.pop("transparency", None)
+            q.info.pop("background", None)
+            paletted_frames.append(q)
 
         buf = io.BytesIO()
         paletted_frames[0].save(

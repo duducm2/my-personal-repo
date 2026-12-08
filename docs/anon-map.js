@@ -126,12 +126,16 @@ window.ANON_MAP = {
   "../media/projects/ux-bootcamp__ux-bootcamp-opportunities-board.jpg": "../media/anon/ux-bootcamp__ux-bootcamp-opportunities-board.anon.png",
   "../media/projects/x-tower__x-tower-benchmark.png": "../media/anon/x-tower__x-tower-benchmark.anon.png",
   "../media/projects/x-tower__x-tower-briefing.png": "../media/anon/x-tower__x-tower-briefing.anon.png",
+  "../media/projects/x-tower__x-tower-cloud-of-tools.png": "../media/anon/x-tower__x-tower-cloud-of-tools.anon.png",
+  "../media/projects/x-tower__x-tower-criticality-matrix.png": "../media/anon/x-tower__x-tower-criticality-matrix.anon.png",
   "../media/projects/x-tower__x-tower-focus-groups.png": "../media/anon/x-tower__x-tower-focus-groups.anon.png",
   "../media/projects/x-tower__x-tower-heuristics.png": "../media/anon/x-tower__x-tower-heuristics.anon.png",
   "../media/projects/x-tower__x-tower-manuals-heuristics.png": "../media/anon/x-tower__x-tower-manuals-heuristics.anon.png",
   "../media/projects/x-tower__x-tower-open-axial-coding.png": "../media/anon/x-tower__x-tower-open-axial-coding.anon.png",
+  "../media/projects/x-tower__x-tower-opportunities-backlog.png": "../media/anon/x-tower__x-tower-opportunities-backlog.anon.png",
   "../media/projects/x-tower__x-tower-personas.png": "../media/anon/x-tower__x-tower-personas.anon.png",
   "../media/projects/x-tower__x-tower-profiles.png": "../media/anon/x-tower__x-tower-profiles.anon.png",
+  "../media/projects/x-tower__x-tower-prototype.gif": "../media/anon/x-tower__x-tower-prototype.anon.gif",
   "../media/projects/x-tower__x-tower-questions-hypotheses.png": "../media/anon/x-tower__x-tower-questions-hypotheses.anon.png",
   "../media/projects/x-tower__x-tower-system-architecture.png": "../media/anon/x-tower__x-tower-system-architecture.anon.png"
 };

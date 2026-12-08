@@ -196,6 +196,11 @@ window.PROJECT_MEDIA = {
         "caption": "Research matrix linking core research questions, regional adoption hypotheses, and empirical evidence blocks"
       },
       {
+        "src": "../media/projects/x-tower__x-tower-cloud-of-tools.png",
+        "alt": "Tool Ecosystem Cloud mapping 22 adjacent tools orbiting the centralized platform across high-friction workarounds, disconnected silos, AI automations, documentation, and internal benchmarks",
+        "caption": "Tool Ecosystem Cloud mapping 22 adjacent tools orbiting the centralized platform across high-friction workarounds, disconnected silos, AI automations, documentation, and internal benchmarks"
+      },
+      {
         "src": "../media/projects/x-tower__x-tower-profiles.png",
         "alt": "Seven stakeholder and user profile cards mapping responsibilities across regional heads, cluster leaders, POs, and PMO",
         "caption": "Seven stakeholder and user profile cards mapping responsibilities across regional heads, cluster leaders, POs, and PMO"
@@ -231,9 +236,24 @@ window.PROJECT_MEDIA = {
         "caption": "Competitive feature benchmark comparing 8 capacity and portfolio tools across 16 screens and 17 functional criteria"
       },
       {
+        "src": "../media/projects/x-tower__x-tower-criticality-matrix.png",
+        "alt": "Criticality Matrix (Impact × Frequency assessment) ranking 8 empirical usability and architectural issues into Critical, High, and Medium tiers to guide engineering prioritization",
+        "caption": "Criticality Matrix (Impact × Frequency assessment) ranking 8 empirical usability and architectural issues into Critical, High, and Medium tiers to guide engineering prioritization"
+      },
+      {
+        "src": "../media/projects/x-tower__x-tower-opportunities-backlog.png",
+        "alt": "Opportunity & Requirements Prioritization Matrix (Value vs. Effort) structuring 7 opportunities into Quick Wins and Strategic Bets across Now, Next, and Later engineering horizons",
+        "caption": "Opportunity & Requirements Prioritization Matrix (Value vs. Effort) structuring 7 opportunities into Quick Wins and Strategic Bets across Now, Next, and Later engineering horizons"
+      },
+      {
         "src": "../media/projects/x-tower__x-tower-system-architecture.png",
         "alt": "Target information architecture and module hierarchy mapping Funnel, Idea Hub, Declared Effort, Analytics, and Admin flows",
         "caption": "Target information architecture and module hierarchy mapping Funnel, Idea Hub, Declared Effort, Analytics, and Admin flows"
+      },
+      {
+        "src": "../media/projects/x-tower__x-tower-prototype.gif",
+        "alt": "Interactive Multi-Role Platform Prototype (animated walkthrough) demonstrating role-perspective switching across the Flexible Idea Kanban, Bulk-Edit Capacity Grid with soft-deletes, DevOps/Jira Auto-Sync Hub, Dynamic Quality Gates, and Executive Portfolio Cockpit",
+        "caption": "Interactive Multi-Role Platform Prototype (animated walkthrough) demonstrating role-perspective switching across the Flexible Idea Kanban, Bulk-Edit Capacity Grid with soft-deletes, DevOps/Jira Auto-Sync Hub, Dynamic Quality Gates, and Executive Portfolio Cockpit"
       }
     ],
     "ux-bootcamp": [
@@ -849,6 +869,11 @@ window.PROJECT_MEDIA = {
         "caption": "Matriz de pesquisa conectando perguntas norteadoras, hipóteses de adoção regional e blocos de evidência empírica"
       },
       {
+        "src": "../media/projects/x-tower__x-tower-cloud-of-tools.png",
+        "alt": "Nuvem de Ecossistema de Ferramentas mapeando 22 ferramentas adjacentes em torno da plataforma centralizada entre planilhas paralelas de alto atrito, silos desconectados, automações com IA, documentação e benchmarks",
+        "caption": "Nuvem de Ecossistema de Ferramentas mapeando 22 ferramentas adjacentes em torno da plataforma centralizada entre planilhas paralelas de alto atrito, silos desconectados, automações com IA, documentação e benchmarks"
+      },
+      {
         "src": "../media/projects/x-tower__x-tower-profiles.png",
         "alt": "Sete cartões de perfil de usuários e stakeholders mapeando responsabilidades entre líderes regionais, POs e PMO",
         "caption": "Sete cartões de perfil de usuários e stakeholders mapeando responsabilidades entre líderes regionais, POs e PMO"
@@ -884,9 +909,24 @@ window.PROJECT_MEDIA = {
         "caption": "Benchmark competitivo comparando 8 ferramentas de capacidade e portfólio em 16 telas e 17 critérios funcionais"
       },
       {
+        "src": "../media/projects/x-tower__x-tower-criticality-matrix.png",
+        "alt": "Matriz de Criticidade (avaliação Impacto × Frequência) classificando 8 gargalos empíricos de usabilidade e arquitetura em níveis Crítico, Alto e Médio para orientar a priorização do time de desenvolvimento",
+        "caption": "Matriz de Criticidade (avaliação Impacto × Frequência) classificando 8 gargalos empíricos de usabilidade e arquitetura em níveis Crítico, Alto e Médio para orientar a priorização do time de desenvolvimento"
+      },
+      {
+        "src": "../media/projects/x-tower__x-tower-opportunities-backlog.png",
+        "alt": "Matriz de Priorização de Oportunidades e Requisitos (Valor vs. Esforço) estruturando 7 oportunidades em Ganhos Rápidos e Apostas Estratégicas nos horizontes Agora, Próximo e Depois para o time de desenvolvimento",
+        "caption": "Matriz de Priorização de Oportunidades e Requisitos (Valor vs. Esforço) estruturando 7 oportunidades em Ganhos Rápidos e Apostas Estratégicas nos horizontes Agora, Próximo e Depois para o time de desenvolvimento"
+      },
+      {
         "src": "../media/projects/x-tower__x-tower-system-architecture.png",
         "alt": "Arquitetura da informação e hierarquia de módulos mapeando fluxos de Funil, Hub de Ideias, Esforço Declarado, Analytics e Admin",
         "caption": "Arquitetura da informação e hierarquia de módulos mapeando fluxos de Funil, Hub de Ideias, Esforço Declarado, Analytics e Admin"
+      },
+      {
+        "src": "../media/projects/x-tower__x-tower-prototype.gif",
+        "alt": "Protótipo Interativo Multi-Perfil da Plataforma (demonstração animada) exibindo alternância de visão por papel entre Kanban Flexível de Ideias, Grade de Capacidade com edição em massa e soft-delete, Hub de Sincronização DevOps/Jira, Quality Gates Dinâmicos e Cockpit Executivo de Portfólio",
+        "caption": "Protótipo Interativo Multi-Perfil da Plataforma (demonstração animada) exibindo alternância de visão por papel entre Kanban Flexível de Ideias, Grade de Capacidade com edição em massa e soft-delete, Hub de Sincronização DevOps/Jira, Quality Gates Dinâmicos e Cockpit Executivo de Portfólio"
       }
     ],
     "ux-bootcamp": [
@@ -1352,8 +1392,8 @@ window.DELIVERABLE_OVERRIDES = {
       "full": "In Project HerdSense (an AgriTech livestock telemetry initiative), I conducted comprehensive field research to solve operational bottlenecks in premium cattle ranching and turn qualitative evidence into hardware and software product strategy. Fieldwork included on-site ethnography across 3 premium cattle ranches, competitor benchmarking at AgriShow Brazil, and veterinary pharma partnership discovery—delivering dual personas, as-is/future journey maps, a 6-dimension PMF validation ('GO for targeted pilot'), and scoped MVP requirements."
     },
     "x-tower": {
-      "short": "End-to-end UX discovery & architecture: 8-tool benchmark, 11-screen heuristic audit + 103-observation doc audit, Grounded Theory coding, 5 personas, and blueprint saving 150k EUR/quarter & 240h/month.",
-      "full": "Built the PracticeHub UX portal and led a team of three researchers on my behalf to execute end-to-end UX research and information architecture for the BeaconTower capacity and portfolio platform. I authored the 57.5-person-day (460h) briefing, questions-hypotheses-evidence matrix, 8-tool competitive benchmark (16 screens, 17 features), 5 empirical personas and 7 stakeholder profiles, moderated 4 cross-regional focus groups, built a Straussian Grounded Theory open/axial coding dashboard, executed an 11-screen platform heuristic evaluation plus a 103-observation wiki manual audit across 12 pages, and defined the target system architecture—projecting 150,000 EUR/quarter and 240h/month in savings."
+      "short": "End-to-end UX discovery, prioritization & prototyping: 22-tool Ecosystem Cloud, 8-tool benchmark, 11-screen + 103-doc heuristic audits, Grounded Theory, Criticality & Value-vs-Effort matrices, and interactive multi-role prototype saving 150k EUR/quarter & 240h/month.",
+      "full": "Built the PracticeHub UX portal and led a team of three researchers on my behalf to execute end-to-end UX research, engineering prioritization, and interactive prototyping for the BeaconTower capacity and portfolio platform. I authored the 57.5-person-day (460h) briefing, questions-hypotheses-evidence matrix, 22-tool Ecosystem Cloud mapping adjacent workarounds and silos around the central platform, 8-tool competitive benchmark (16 screens, 17 features), 5 empirical personas and 7 stakeholder profiles, moderated 4 cross-regional focus groups, built a Straussian Grounded Theory open/axial coding dashboard, executed an 11-screen platform heuristic evaluation plus a 103-observation wiki manual audit across 12 pages, prioritized engineering delivery through an Impact × Frequency Criticality Matrix and a Value vs. Effort Opportunity & Requirements Backlog (Now / Next / Later), defined the target system architecture, and built an interactive 5-module multi-role prototype—projecting 150,000 EUR/quarter and 240h/month in savings."
     },
     "rise-automation": {
       "short": "Low-fidelity wireframe prototype for an automation intake and impact-tracking dashboard.",
@@ -1418,8 +1458,8 @@ window.DELIVERABLE_OVERRIDES = {
       "full": "No Projeto HerdSense (iniciativa AgriTech de telemetria bovina), conduzi pesquisa de campo completa para resolver gargalos operacionais na pecuária de elite e transformar evidências qualitativas em estratégia de produto de hardware e software. O trabalho incluiu etnografia in loco em 3 fazendas de gado de elite, benchmark na Agrishow Brasil e prospecção de parcerias veterinárias—entregando personas duplas, jornadas atual e futura, validação de PMF em 6 dimensões ('GO para piloto direcionado') e requisitos de MVP."
     },
     "x-tower": {
-      "short": "Descoberta de UX e arquitetura ponta a ponta: benchmark de 8 ferramentas, avaliação heurística de 11 telas + 103 observações em manuais, Grounded Theory, 5 personas e blueprint economizando 150 mil EUR/trimestre e 240h/mês.",
-      "full": "Desenvolvi o portal PracticeHub e liderei uma equipe de três pesquisadores em meu nome na pesquisa de UX e arquitetura da informação ponta a ponta da plataforma corporativa BeaconTower. Elaborei o briefing de 57,5 pessoas-dia (460h), matriz de perguntas-hipóteses-evidências, benchmark de 8 ferramentas (16 telas, 17 critérios), 5 personas empíricas e 7 perfis de stakeholders, moderei 4 grupos focais inter-regionais, construí painel de codificação aberta e axial em Grounded Theory Straussiana, executei avaliação heurística em 11 telas e auditoria de 103 observações em 12 páginas de manuais, definindo a arquitetura alvo—projetando economia de 150 mil EUR/trimestre e 240h/mês."
+      "short": "Descoberta de UX, priorização e prototipagem ponta a ponta: Nuvem de 22 Ferramentas, benchmark de 8 ferramentas, auditorias heurísticas (11 telas + 103 manuais), Grounded Theory, matrizes de Criticidade e Valor vs. Esforço, e protótipo interativo economizando 150 mil EUR/trimestre e 240h/mês.",
+      "full": "Desenvolvi o portal PracticeHub e liderei uma equipe de três pesquisadores em meu nome na pesquisa de UX, priorização para engenharia e prototipagem interativa ponta a ponta da plataforma corporativa BeaconTower. Elaborei o briefing de 57,5 pessoas-dia (460h), matriz de perguntas-hipóteses-evidências, Nuvem de Ecossistema com 22 ferramentas adjacentes em torno da plataforma central, benchmark de 8 ferramentas (16 telas, 17 critérios), 5 personas empíricas e 7 perfis de stakeholders, moderei 4 grupos focais inter-regionais, construí painel de codificação aberta e axial em Grounded Theory Straussiana, executei avaliação heurística em 11 telas e auditoria de 103 observações em 12 páginas de manuais, priorizei o backlog de engenharia via Matriz de Criticidade (Impacto × Frequência) e Matriz de Oportunidades e Requisitos (Valor vs. Esforço em horizontes Agora / Próximo / Depois), defini a arquitetura alvo e entreguei o protótipo interativo multi-perfil em 5 módulos—projetando economia de 150 mil EUR/trimestre e 240h/mês."
     },
     "rise-automation": {
       "short": "Protótipo de wireframe de baixa fidelidade para painel de entrada de automações e acompanhamento de impacto.",
