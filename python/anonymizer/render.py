@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import io
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageSequence
 
 LOREM_WORDS = (
     "lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor "
@@ -152,19 +153,21 @@ def _effect_lorem(img: Image.Image, bbox: tuple[int, int, int, int], region: dic
     return out
 
 
-def render_anonymized(image_path: Path, recipe: dict[str, Any]) -> Image.Image:
-    """Render an anonymized PIL Image from an original file and a recipe dict."""
-    with Image.open(image_path) as raw:
-        img = raw.convert("RGB")
+def apply_regions_to_frame(
+    frame_rgb: Image.Image,
+    regions: list[dict[str, Any]],
+    *,
+    method: str = "manual",
+    strength: int = 3,
+) -> Image.Image:
+    """Apply anonymization regions (or whole_image blur) onto a single RGB PIL Image."""
+    img = frame_rgb.convert("RGB")
+    strength = max(1, min(5, int(strength)))
 
-    strength = int(recipe.get("strength", 3))
-    strength = max(1, min(5, strength))
-
-    if recipe.get("method") == "whole_image" and not recipe.get("regions"):
+    if method == "whole_image" and not regions:
         radius = max(10, int(round(min(img.size) * (0.015 * strength))))
         return img.filter(ImageFilter.GaussianBlur(radius=radius))
 
-    regions = recipe.get("regions") or []
     for idx, region in enumerate(regions):
         mask = _region_mask(img.size, region)
         bbox = mask.getbbox()
@@ -182,3 +185,94 @@ def render_anonymized(image_path: Path, recipe: dict[str, Any]) -> Image.Image:
         img.paste(patched, (0, 0), mask)
 
     return img
+
+
+def _regions_for_frame(recipe: dict[str, Any], frame_idx: int) -> list[dict[str, Any]]:
+    base_regions = list(recipe.get("regions") or [])
+    frame_groups = recipe.get("frame_groups") or []
+    extra: list[dict[str, Any]] = []
+    for grp in frame_groups:
+        if frame_idx in (grp.get("frames") or ()):
+            extra.extend(grp.get("regions") or [])
+    frame_map = recipe.get("frame_regions") or {}
+    if str(frame_idx) in frame_map:
+        extra.extend(frame_map[str(frame_idx)] or [])
+    return extra + base_regions
+
+
+def render_anonymized(image_path: Path, recipe: dict[str, Any]) -> Image.Image:
+    """Render an anonymized PIL Image from an original file and a recipe dict."""
+    with Image.open(image_path) as raw:
+        img = raw.convert("RGB")
+
+    strength = int(recipe.get("strength", 3))
+    regions = _regions_for_frame(recipe, 0)
+    return apply_regions_to_frame(
+        img,
+        regions,
+        method=str(recipe.get("method") or "manual"),
+        strength=strength,
+    )
+
+
+def render_anonymized_bytes(image_path: Path, recipe: dict[str, Any]) -> tuple[bytes, int, int, str]:
+    """Render anonymized bytes, preserving multi-frame animation when input is an animated GIF.
+
+    Returns (bytes_payload, width, height, ext).
+    """
+    strength = int(recipe.get("strength", 3))
+    method = str(recipe.get("method") or "manual")
+
+    with Image.open(image_path) as raw:
+        w, h = raw.size
+        is_anim_gif = (
+            image_path.suffix.lower() == ".gif"
+            and bool(getattr(raw, "is_animated", False))
+            and int(getattr(raw, "n_frames", 1)) > 1
+        )
+        if not is_anim_gif:
+            rgb = raw.convert("RGB")
+            out_img = apply_regions_to_frame(
+                rgb,
+                _regions_for_frame(recipe, 0),
+                method=method,
+                strength=strength,
+            )
+            buf = io.BytesIO()
+            out_img.save(buf, format="PNG")
+            return buf.getvalue(), w, h, ".png"
+
+        loop = int(raw.info.get("loop", 0))
+        durations: list[int] = []
+        paletted_frames: list[Image.Image] = []
+        master_palette_img: Image.Image | None = None
+
+        for idx, frame in enumerate(ImageSequence.Iterator(raw)):
+            durations.append(int(frame.info.get("duration", raw.info.get("duration", 100))))
+            rgb_frame = frame.convert("RGB")
+            anon_rgb = apply_regions_to_frame(
+                rgb_frame,
+                _regions_for_frame(recipe, idx),
+                method=method,
+                strength=strength,
+            )
+            if master_palette_img is None:
+                # Quantize each frame cleanly with adaptive median-cut palette without dither noise on crisp UI
+                q = anon_rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+                master_palette_img = q
+                paletted_frames.append(q)
+            else:
+                q = anon_rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+                paletted_frames.append(q)
+
+        buf = io.BytesIO()
+        paletted_frames[0].save(
+            buf,
+            format="GIF",
+            save_all=True,
+            append_images=paletted_frames[1:],
+            duration=durations,
+            loop=loop,
+            optimize=True,
+        )
+        return buf.getvalue(), w, h, ".gif"

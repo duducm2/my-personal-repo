@@ -143,12 +143,16 @@
   function buildRecipe() {
     const kwRaw = document.getElementById("anon-keywords").value || "";
     const keywords = kwRaw.split(",").map((s) => s.trim()).filter(Boolean);
-    return {
+    const out = {
       method: state.method,
       strength: Number(document.getElementById("anon-strength").value || 3),
       keywords,
       regions: state.regions,
     };
+    if (Array.isArray(state.frameGroups) && state.frameGroups.length) {
+      out.frame_groups = state.frameGroups;
+    }
+    return out;
   }
 
   async function runDetect(method) {
@@ -172,6 +176,7 @@
       state.method = data.method;
       state.ocrRegions = data.ocr_regions || [];
       state.regions = data.regions || [];
+      state.frameGroups = data.frame_groups || [];
       state.selectedIdx = -1;
       snapshotHistory();
       syncMethodButtons();
@@ -570,6 +575,7 @@
       method: existingRecipe?.method || "auto",
       tool: "box",
       regions: JSON.parse(JSON.stringify(existingRecipe?.regions || [])),
+      frameGroups: JSON.parse(JSON.stringify(existingRecipe?.frame_groups || [])),
       ocrRegions: [],
       selectedIdx: -1,
       history: [],

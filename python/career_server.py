@@ -1083,8 +1083,9 @@ class CareerHandler(BaseHTTPRequestHandler):
                     self._json(404, {"ok": False, "error": "Preview not found"})
                     return
                 data_bytes = target.read_bytes()
+                ctype = "image/gif" if target.suffix.lower() == ".gif" else "image/png"
                 self.send_response(200)
-                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Type", ctype)
                 self.send_header("Content-Length", str(len(data_bytes)))
                 self.send_header("Cache-Control", "no-store")
                 self.end_headers()

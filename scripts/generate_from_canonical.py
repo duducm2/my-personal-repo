@@ -887,7 +887,8 @@ def write_anon_map() -> None:
             hash_to_anon[orig_sha] = anon_abs
         if orig_rel.startswith("docs/media/"):
             rel_inside = orig_rel[len("docs/media/"):]
-            dest = anon_pub_dir / f"{Path(rel_inside).stem}.anon.png"
+            anon_ext = ".gif" if anon_abs.suffix.lower() == ".gif" else ".png"
+            dest = anon_pub_dir / f"{Path(rel_inside).stem}.anon{anon_ext}"
             dest.write_bytes(anon_abs.read_bytes())
             anon_map[f"../media/{rel_inside}"] = f"../media/anon/{dest.name}"
 
@@ -904,8 +905,10 @@ def write_anon_map() -> None:
                 rel_from_media = f.relative_to(media_dir).as_posix()
                 src_key = f"../media/{rel_from_media}"
                 if src_key not in anon_map:
-                    dest = anon_pub_dir / f"{f.stem}.anon.png"
-                    dest.write_bytes(hash_to_anon[f_sha].read_bytes())
+                    anon_src = hash_to_anon[f_sha]
+                    anon_ext = ".gif" if anon_src.suffix.lower() == ".gif" else ".png"
+                    dest = anon_pub_dir / f"{f.stem}.anon{anon_ext}"
+                    dest.write_bytes(anon_src.read_bytes())
                     anon_map[src_key] = f"../media/anon/{dest.name}"
 
     out_js = docs_dir / "anon-map.js"

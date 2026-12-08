@@ -160,10 +160,11 @@ def cleanup_old_previews(max_age_seconds: int = 86400) -> int:
     return removed
 
 
-def create_preview_file(img_bytes: bytes) -> tuple[str, Path]:
+def create_preview_file(img_bytes: bytes, ext: str = ".png") -> tuple[str, Path]:
     cleanup_old_previews()
     preview_id = uuid.uuid4().hex
-    dest = PREVIEW_DIR / f"{preview_id}.png"
+    clean_ext = ext if ext in {".png", ".gif"} else ".png"
+    dest = PREVIEW_DIR / f"{preview_id}{clean_ext}"
     safe_write(dest, img_bytes)
     return preview_id, dest
 
@@ -172,7 +173,8 @@ def canonical_anon_paths(original_rel: str) -> tuple[Path, Path]:
     orig_abs = resolve_source_path(original_rel)
     anon_dir = orig_abs.parent / "_anonymized"
     stem = orig_abs.stem
-    return anon_dir / f"{stem}.anon.png", anon_dir / f"{stem}.anon.json"
+    out_ext = ".gif" if orig_abs.suffix.lower() == ".gif" else ".png"
+    return anon_dir / f"{stem}.anon{out_ext}", anon_dir / f"{stem}.anon.json"
 
 
 def confirm_anonymization(

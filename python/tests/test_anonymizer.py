@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "python"))
 
 from anonymizer.pii_rules import match_sensitive_text  # noqa: E402
-from anonymizer.render import render_anonymized  # noqa: E402
+from anonymizer.render import render_anonymized, render_anonymized_bytes  # noqa: E402
 from anonymizer.storage import (  # noqa: E402
     confirm_anonymization,
     resolve_display_path,
@@ -114,3 +114,31 @@ def test_unique_path_prevents_upload_overwrite(tmp_path: Path):
     third = unique_path(first)
     assert third.name == "photo-3.png"
     assert first.read_bytes() == b"one"
+
+
+def test_animated_gif_preserves_frames_and_anonymizes_per_frame(tmp_path: Path):
+    f0 = Image.new("RGB", (160, 100), (245, 245, 245))
+    d0 = ImageDraw.Draw(f0)
+    d0.rectangle((10, 10, 80, 45), fill=(200, 30, 30))
+    f1 = Image.new("RGB", (160, 100), (245, 245, 245))
+    d1 = ImageDraw.Draw(f1)
+    d1.rectangle((80, 50, 150, 85), fill=(30, 60, 200))
+
+    gif_path = tmp_path / "demo.gif"
+    f0.save(gif_path, format="GIF", save_all=True, append_images=[f1], duration=[200, 200], loop=0)
+
+    recipe = {
+        "method": "all_text_pixelate",
+        "strength": 3,
+        "regions": [],
+        "frame_groups": [
+            {"frames": [0], "regions": [{"type": "rect", "x": 10, "y": 10, "w": 70, "h": 35, "effect": "solid"}]},
+            {"frames": [1], "regions": [{"type": "rect", "x": 80, "y": 50, "w": 70, "h": 35, "effect": "solid"}]},
+        ],
+    }
+    payload, w, h, ext = render_anonymized_bytes(gif_path, recipe)
+    assert ext == ".gif"
+    assert (w, h) == (160, 100)
+    with Image.open(io.BytesIO(payload)) as out_gif:
+        assert getattr(out_gif, "is_animated", False) is True
+        assert out_gif.n_frames == 2

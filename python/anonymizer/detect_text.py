@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageSequence
 
 _OCR_ENGINE = None
 
@@ -20,18 +20,17 @@ def _get_ocr():
     return _OCR_ENGINE
 
 
-def detect_text_regions(image_path: Path, max_side: int = 2000) -> list[dict[str, Any]]:
-    """Run RapidOCR on an image and return normalized bounding-box regions."""
-    with Image.open(image_path) as im:
-        im = im.convert("RGB")
-        orig_w, orig_h = im.size
-        long_side = max(orig_w, orig_h)
-        scale = 1.0
-        if long_side > max_side:
-            scale = max_side / float(long_side)
-            new_size = (max(1, int(round(orig_w * scale))), max(1, int(round(orig_h * scale))))
-            im = im.resize(new_size, Image.Resampling.BILINEAR)
-        arr = np.array(im)
+def detect_text_regions_from_pil(im_rgb: Image.Image, max_side: int = 2000) -> list[dict[str, Any]]:
+    """Run RapidOCR on a PIL RGB image and return normalized bounding-box regions."""
+    im = im_rgb.convert("RGB")
+    orig_w, orig_h = im.size
+    long_side = max(orig_w, orig_h)
+    scale = 1.0
+    if long_side > max_side:
+        scale = max_side / float(long_side)
+        new_size = (max(1, int(round(orig_w * scale))), max(1, int(round(orig_h * scale))))
+        im = im.resize(new_size, Image.Resampling.BILINEAR)
+    arr = np.array(im)
 
     ocr = _get_ocr()
     result, _ = ocr(arr)
@@ -64,3 +63,37 @@ def detect_text_regions(image_path: Path, max_side: int = 2000) -> list[dict[str
             }
         )
     return regions
+
+
+def detect_text_regions(image_path: Path, max_side: int = 2000) -> list[dict[str, Any]]:
+    """Run RapidOCR on an image and return normalized bounding-box regions."""
+    with Image.open(image_path) as im:
+        return detect_text_regions_from_pil(im.convert("RGB"), max_side=max_side)
+
+
+def detect_gif_frame_groups(image_path: Path, max_side: int = 2000, diff_tol: float = 0.008) -> list[dict[str, Any]]:
+    """Group visually identical/near-identical GIF frames and run RapidOCR once per unique UI state."""
+    groups: list[dict[str, Any]] = []
+    reps: list[np.ndarray] = []
+
+    with Image.open(image_path) as raw:
+        if not (image_path.suffix.lower() == ".gif" and getattr(raw, "is_animated", False) and getattr(raw, "n_frames", 1) > 1):
+            return []
+
+        for idx, frame in enumerate(ImageSequence.Iterator(raw)):
+            rgb = frame.convert("RGB")
+            thumb = np.array(rgb.resize((320, 200), Image.Resampling.BILINEAR), dtype=np.int16)
+            matched_grp = None
+            for g_idx, rep in enumerate(reps):
+                changed = float(np.mean(np.abs(thumb - rep) > 12))
+                if changed <= diff_tol:
+                    matched_grp = g_idx
+                    break
+            if matched_grp is not None:
+                groups[matched_grp]["frames"].append(idx)
+            else:
+                reps.append(thumb)
+                ocr_boxes = detect_text_regions_from_pil(rgb, max_side=max_side)
+                groups.append({"frames": [idx], "ocr_regions": ocr_boxes})
+
+    return groups
