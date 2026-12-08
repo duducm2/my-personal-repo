@@ -2338,9 +2338,57 @@ dialog.deliverable-modal::backdrop {
 }
 
 .featured-case-copy h3 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-size: 1.42rem;
   line-height: 1.22;
+}
+
+.featured-outcomes {
+  margin: 0 0 18px;
+}
+
+.featured-outcomes-title {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink, #1c1917);
+}
+
+.featured-outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.featured-outcome-card {
+  background: var(--rail, #172421);
+  color: var(--rail-text, #efe6d6);
+  border: 1px solid rgba(23, 36, 33, 0.9);
+  border-radius: 12px;
+  padding: 16px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(23, 36, 33, 0.12);
+}
+
+.featured-outcome-value {
+  font-family: var(--display, Georgia, serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.featured-outcome-label {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(239, 230, 214, 0.88);
 }
 
 .featured-lead {
@@ -2541,6 +2589,7 @@ dialog.deliverable-modal::backdrop {
     margin-left: 0;
     margin-right: 0;
   }
+  .featured-outcomes-grid,
   .featured-pillars,
   .featured-gallery {
     grid-template-columns: 1fr;

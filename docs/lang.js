@@ -91,6 +91,21 @@ const UI = {
     featuredCaseStudy: {
       badge: "Flagship Case Study · Research × Data × Product Ownership",
       title: "Project BeaconTower — UX Practice Portal & Service Blueprint",
+      businessOutcomeTitle: "Business Outcome",
+      businessOutcomes: [
+        {
+          value: "240 hours/month",
+          label: "Reduction in manual processing time",
+        },
+        {
+          value: "EUR 150K",
+          label: "Estimated cost avoided through target improvements",
+        },
+        {
+          value: "From 15% to 90%",
+          label: "Target User Adoption",
+        },
+      ],
       lead:
         "This project brings together everything I do best: leading a team of 3 researchers across 20+ interviews, 4+ focus groups, and a global survey to align stakeholders with empirical data, while acting as Product Owner to build a real platform solution.",
       pillars: [
@@ -1017,6 +1032,21 @@ const UI = {
     featuredCaseStudy: {
       badge: "Caso em Destaque · Pesquisa × Dados × Product Ownership",
       title: "Projeto BeaconTower — Portal de Prática UX & Service Blueprint",
+      businessOutcomeTitle: "Resultado de Negócio",
+      businessOutcomes: [
+        {
+          value: "240 horas/mês",
+          label: "Redução no tempo de processamento manual",
+        },
+        {
+          value: "EUR 150K",
+          label: "Custo estimado evitado com as melhorias-alvo",
+        },
+        {
+          value: "De 15% para 90%",
+          label: "Adoção-alvo de usuários",
+        },
+      ],
       lead:
         "Este projeto reúne o melhor do meu trabalho: liderar uma equipe de 3 pesquisadores em mais de 20 entrevistas, mais de 4 grupos focais e survey global para alinhar stakeholders com dados empíricos, atuando como Product Owner na construção de uma solução real.",
       pillars: [

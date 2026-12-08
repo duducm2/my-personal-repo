@@ -666,6 +666,35 @@ function renderFeaturedCaseStudy() {
   const h3 = document.createElement("h3");
   h3.textContent = spec.title;
 
+  let outcomeBlock = null;
+  if (Array.isArray(spec.businessOutcomes) && spec.businessOutcomes.length > 0) {
+    outcomeBlock = document.createElement("div");
+    outcomeBlock.className = "featured-outcomes";
+
+    if (spec.businessOutcomeTitle) {
+      const outcomeTitle = document.createElement("p");
+      outcomeTitle.className = "featured-outcomes-title";
+      outcomeTitle.textContent = spec.businessOutcomeTitle;
+      outcomeBlock.append(outcomeTitle);
+    }
+
+    const outcomeGrid = document.createElement("div");
+    outcomeGrid.className = "featured-outcomes-grid";
+    for (const item of spec.businessOutcomes) {
+      const kpiCard = document.createElement("div");
+      kpiCard.className = "featured-outcome-card";
+      const val = document.createElement("strong");
+      val.className = "featured-outcome-value";
+      val.textContent = item.value;
+      const lbl = document.createElement("span");
+      lbl.className = "featured-outcome-label";
+      lbl.textContent = item.label;
+      kpiCard.append(val, lbl);
+      outcomeGrid.append(kpiCard);
+    }
+    outcomeBlock.append(outcomeGrid);
+  }
+
   const lead = document.createElement("p");
   lead.className = "featured-lead";
   lead.textContent = spec.lead;
@@ -687,7 +716,9 @@ function renderFeaturedCaseStudy() {
     pillars.append(box);
   }
 
-  copyCol.append(badge, h3, lead, fullText, pillars);
+  copyCol.append(badge, h3);
+  if (outcomeBlock) copyCol.append(outcomeBlock);
+  copyCol.append(lead, fullText, pillars);
   card.append(copyCol);
 
   if (mediaList.length > 0) {
