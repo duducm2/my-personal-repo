@@ -8,6 +8,7 @@ const UI = {
       deliverables: "Deliverables",
       model: "Model",
       research: "Research",
+      agents: "AI Agents",
       scores: "Scores",
       next: "Next",
       interests: "Interests",
@@ -86,6 +87,11 @@ const UI = {
     modelCap: "Relevance model for CIP initiatives",
     bars: ["Low", "Medium", "High"],
     deliverablesHint: "Select any deliverable to expand details and visuals.",
+    agentsTitle: "Orchestrating AI agents",
+    agentsLead:
+      "I orchestrate AI agents to improve my work efficiency—delegating repetitive research synthesis, data checks, and code scaffolding while I stay in the loop to steer priorities, verify quality, and make the final decisions.",
+    agentsCap:
+      "Human-in-the-loop orchestration: steering specialized agents across research, data, and delivery.",
     privacyDisclaimer:
       "All images are anonymized in order to respect the data privacy for the project.",
     featuredCaseStudy: {
@@ -949,6 +955,7 @@ const UI = {
       deliverables: "Entregas",
       model: "Modelo",
       research: "Pesquisa",
+      agents: "Agentes de IA",
       scores: "Resultados",
       next: "Próximo",
       interests: "Interesses",
@@ -1027,6 +1034,11 @@ const UI = {
     modelCap: "Modelo de relevância para iniciativas CIP",
     bars: ["Baixa", "Média", "Alta"],
     deliverablesHint: "Clique em qualquer entrega para expandir os detalhes e imagens.",
+    agentsTitle: "Orquestrando agentes de IA",
+    agentsLead:
+      "Orquestro agentes de IA para multiplicar minha eficiência no trabalho—delegando sínteses repetitivas de pesquisa, checagens de dados e estruturação de código, enquanto sigo no controle para direcionar prioridades, validar a qualidade e tomar as decisões finais.",
+    agentsCap:
+      "Orquestração com humano no controle: direcionando agentes especializados entre pesquisa, dados e entrega.",
     privacyDisclaimer:
       "Todas as imagens são anonimizadas para respeitar a privacidade dos dados do projeto.",
     featuredCaseStudy: {
